@@ -137,7 +137,7 @@ export function App() {
   const currentBookIdx = ALL_BOOKS.findIndex((b) => b.bookCode === bookMeta.bookCode)
 
   const chapterData = useMemo(() => {
-    if (!loadedBook || loadedBook.meta.bookCode !== bookMeta.bookCode) return undefined
+ if (!loadedBook?.meta?.bookCode || !bookMeta?.bookCode || loadedBook.meta.bookCode !== bookMeta.bookCode) return undefined
     return (
       loadedBook.chapters.find((c) => c.chapter === location.chapter) ??
       loadedBook.chapters[0]
